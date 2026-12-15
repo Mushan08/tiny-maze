@@ -1,14 +1,14 @@
 import os
-g=os.getenv
-d,o=g('MAKEFUN_INPUT_DIR'),g('MAKEFUN_OUTPUT_DIR')
-f,=os.listdir(d)
-L=open(d+'/'+f).read().split()
-r=[];i=1
-while L[i:]:
- R,C=map(int,L[i:i+2]);W=C+1;i+=2
- m='#'*W+'\n'.join(L[i:i+R])+'#'*W;i+=R
- S,T=map(m.index,'SE');v=q={S};n=0
- while q and T not in v:
-  q={p+x for p in q for x in(-1,1,-W,W)if m[p+x]>'#'}-v;v=v|q;n+=1
- r+=[n if T in v else-1]
-print(*r,sep='\n',file=open(o+'/'+f[:-2]+'out','w'))
+import re
+f,=os.listdir('/input')
+for g in re.split(r'\d+ \d+\n',open('/input/'+f).read())[1:]:
+    W=g.find('\n')+1;m='#'*W+g+'#'*W
+    dist = [-1] * len(m)
+    dist[m.find('E')] = 0
+    queue = [m.find('E')]
+    for node in queue:
+        for nxt in node - 1, node + 1, node - W, node + W:
+            if m[nxt] > "#" and dist[nxt] == -1:
+                dist[nxt] = dist[node] + 1
+                queue.append(nxt)
+    print(dist[m.find('S')],file=open('/output/'+f[:-2]+'out','a'))
